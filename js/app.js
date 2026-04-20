@@ -59,6 +59,19 @@ const NOTICES = [
 ];
 
 // ============================================================
+// ACTIVE DATA (localStorage com fallback nos defaults acima)
+// ============================================================
+
+function loadData(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+  catch { return fallback; }
+}
+
+let activeGrades   = loadData('portal-grades',   GRADES);
+let activeSchedule = loadData('portal-schedule',  SCHEDULE);
+let activeNotices  = loadData('portal-notices',   NOTICES);
+
+// ============================================================
 // STYLE MAPS
 // ============================================================
 
@@ -90,7 +103,7 @@ const GRADE_STATUS = {
 
 function renderGrades() {
   const container = document.getElementById('grades-list');
-  container.innerHTML = GRADES.map(g => {
+  container.innerHTML = activeGrades.map(g => {
     const { cls, label } = GRADE_STATUS[g.status] || GRADE_STATUS.cursando;
     const fmt = v => v !== null ? v.toFixed(1) : '—';
     return `
@@ -128,7 +141,7 @@ let activeDay = 'seg';
 
 function renderSchedule(day) {
   const container = document.getElementById('schedule-list');
-  const classes = SCHEDULE[day] || [];
+  const classes = activeSchedule[day] || [];
 
   if (classes.length === 0) {
     container.innerHTML = `
@@ -167,7 +180,7 @@ let activeFilter = 'all';
 
 function renderNotices(filter) {
   const container = document.getElementById('notices-list');
-  const list = filter === 'all' ? NOTICES : NOTICES.filter(n => n.category === filter);
+  const list = filter === 'all' ? activeNotices : activeNotices.filter(n => n.category === filter);
 
   if (list.length === 0) {
     container.innerHTML = `<div class="text-center py-10 text-gray-400"><p class="font-medium">Nenhum aviso nesta categoria.</p></div>`;
@@ -400,6 +413,114 @@ document.getElementById('save-profile-btn').addEventListener('click', () => {
 });
 
 // ============================================================
+// ACCORDION TOGGLE
+// ============================================================
+
+function toggleAccordion(id) {
+  document.getElementById(id).classList.toggle('hidden');
+  const icon = document.getElementById(id + '-icon');
+  if (icon) icon.classList.toggle('rotate-180');
+}
+
+// ============================================================
+// EDITOR: Matérias
+// ============================================================
+
+function renderMateriasEditor() {
+  document.getElementById('materias-list').innerHTML = activeGrades.map((g, i) => `
+    <div>
+      <p class="text-xs text-gray-400 mb-1">${g.code}</p>
+      <input data-index="${i}" type="text" value="${g.subject.replace(/"/g, '&quot;')}"
+        class="w-full px-3 py-2 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+    </div>`).join('');
+}
+
+document.getElementById('save-materias-btn').addEventListener('click', () => {
+  const nameMap = {};
+  document.querySelectorAll('#materias-list input').forEach(input => {
+    const i = parseInt(input.dataset.index);
+    const oldName = activeGrades[i].subject;
+    const newName = input.value.trim() || oldName;
+    if (oldName !== newName) nameMap[oldName] = newName;
+    activeGrades[i].subject = newName;
+  });
+  Object.values(activeSchedule).forEach(day =>
+    day.forEach(cls => { if (nameMap[cls.subject]) cls.subject = nameMap[cls.subject]; })
+  );
+  localStorage.setItem('portal-grades',   JSON.stringify(activeGrades));
+  localStorage.setItem('portal-schedule', JSON.stringify(activeSchedule));
+  renderGrades();
+  renderSchedule(activeDay);
+  const btn = document.getElementById('save-materias-btn');
+  btn.textContent = '✓ Salvo!';
+  btn.classList.add('opacity-60');
+  setTimeout(() => { btn.textContent = 'Salvar matérias'; btn.classList.remove('opacity-60'); }, 2000);
+});
+
+// ============================================================
+// EDITOR: Avisos
+// ============================================================
+
+const CATEGORY_LABELS = { academic: 'Acadêmico', financial: 'Financeiro', general: 'Geral' };
+
+function renderAvisosEditor() {
+  document.getElementById('avisos-editor-list').innerHTML = activeNotices.map((n, i) => `
+    <div class="bg-gray-50 rounded-2xl p-3 space-y-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <select data-index="${i}" data-field="category"
+          class="text-xs bg-white rounded-lg px-2 py-1.5 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          <option value="academic"  ${n.category==='academic' ?'selected':''}>Acadêmico</option>
+          <option value="financial" ${n.category==='financial'?'selected':''}>Financeiro</option>
+          <option value="general"   ${n.category==='general'  ?'selected':''}>Geral</option>
+        </select>
+        <label class="flex items-center gap-1 text-xs text-gray-500">
+          <input type="checkbox" data-index="${i}" data-field="urgent" ${n.urgent?'checked':''} class="accent-blue-600"> Urgente
+        </label>
+        <input data-index="${i}" data-field="date" type="text" value="${n.date}"
+          class="text-xs bg-white rounded-lg px-2 py-1.5 border border-gray-200 w-24 ml-auto focus:outline-none focus:ring-2 focus:ring-blue-400">
+        <button onclick="deleteAviso(${i})" class="text-red-400 text-xl leading-none">&times;</button>
+      </div>
+      <input data-index="${i}" data-field="title" type="text" value="${n.title.replace(/"/g,'&quot;')}" placeholder="Título"
+        class="w-full px-3 py-2 bg-white rounded-xl text-sm text-gray-800 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400">
+      <textarea data-index="${i}" data-field="body" rows="2" placeholder="Texto do aviso"
+        class="w-full px-3 py-2 bg-white rounded-xl text-sm text-gray-800 border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none">${n.body}</textarea>
+    </div>`).join('');
+}
+
+function deleteAviso(i) {
+  activeNotices.splice(i, 1);
+  renderAvisosEditor();
+}
+
+document.getElementById('add-aviso-btn').addEventListener('click', () => {
+  activeNotices.unshift({
+    id: Date.now(), category: 'general', label: 'Geral', urgent: false,
+    date: new Date().toLocaleDateString('pt-BR'), title: 'Novo aviso', body: '',
+  });
+  renderAvisosEditor();
+});
+
+document.getElementById('save-avisos-btn').addEventListener('click', () => {
+  document.querySelectorAll('#avisos-editor-list [data-index]').forEach(el => {
+    const i = parseInt(el.dataset.index);
+    if (i >= activeNotices.length) return;
+    const field = el.dataset.field;
+    if (el.type === 'checkbox') {
+      activeNotices[i][field] = el.checked;
+    } else {
+      activeNotices[i][field] = el.value.trim();
+      if (field === 'category') activeNotices[i].label = CATEGORY_LABELS[el.value] || el.value;
+    }
+  });
+  localStorage.setItem('portal-notices', JSON.stringify(activeNotices));
+  renderNotices(activeFilter);
+  const btn = document.getElementById('save-avisos-btn');
+  btn.textContent = '✓ Salvo!';
+  btn.classList.add('opacity-60');
+  setTimeout(() => { btn.textContent = 'Salvar avisos'; btn.classList.remove('opacity-60'); }, 2000);
+});
+
+// ============================================================
 // SERVICE WORKER REGISTRATION
 // ============================================================
 
@@ -417,4 +538,6 @@ if ('serviceWorker' in navigator) {
 renderGrades();
 renderSchedule(activeDay);
 renderNotices(activeFilter);
+renderMateriasEditor();
+renderAvisosEditor();
 applyProfile(loadProfile());
