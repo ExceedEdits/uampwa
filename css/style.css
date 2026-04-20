@@ -1,0 +1,236 @@
+/* ============================================
+   Safe area + base
+   ============================================ */
+.pt-safe {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* ============================================
+   Bottom navigation
+   ============================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 28rem;
+  margin-inline: auto;
+  background: #fff;
+  border-top: 1px solid #f3f4f6;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.06);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding-top: 8px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+}
+
+.nav-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  flex: 1;
+  padding: 0 4px;
+  color: #9ca3af;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.active-nav {
+  color: #00cca8;
+}
+
+/* Active indicator bar on top of nav */
+.nav-btn.active-nav::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 3px;
+  background: #00cca8;
+  border-radius: 0 0 3px 3px;
+}
+
+.nav-icon {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.15s ease;
+}
+
+.nav-btn.active-nav .nav-icon {
+  transform: scale(1.1);
+}
+
+/* ============================================
+   Section transitions
+   ============================================ */
+.section-content {
+  animation: fadeSlideIn 0.2s ease both;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Shared component styles
+   ============================================ */
+.card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  padding: 1rem;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9ca3af;
+  margin-bottom: 0.75rem;
+}
+
+.chip {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+/* ============================================
+   Day tabs (Horários)
+   ============================================ */
+.day-tab {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day-tab.active-day {
+  background: #008071;
+  color: #fff;
+}
+
+/* ============================================
+   Notice filters (Avisos)
+   ============================================ */
+.notice-filter {
+  flex-shrink: 0;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #f3f4f6;
+  color: #6b7280;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.notice-filter.active-filter {
+  background: #008071;
+  color: #fff;
+}
+
+/* ============================================
+   Grade badges
+   ============================================ */
+.badge-aprovado    { background: #d1fae5; color: #065f46; }
+.badge-reprovado   { background: #fee2e2; color: #991b1b; }
+.badge-cursando    { background: #dbeafe; color: #00cca8; }
+.badge-recuperacao { background: #fef3c7; color: #92400e; }
+
+/* ============================================
+   Student card
+   ============================================ */
+.student-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle shine overlay */
+.student-card::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -40%;
+  width: 60%;
+  height: 220%;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255,255,255,0.06) 50%,
+    transparent 65%
+  );
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+/* ============================================
+   Barcode simulation
+   ============================================ */
+.barcode {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #111 0px,   #111 2px,
+    transparent 2px,  transparent 5px,
+    #111 5px,   #111 6px,
+    transparent 6px,  transparent 10px,
+    #111 10px,  #111 13px,
+    transparent 13px, transparent 15px,
+    #111 15px,  #111 16px,
+    transparent 16px, transparent 20px,
+    #111 20px,  #111 23px,
+    transparent 23px, transparent 26px,
+    #111 26px,  #111 28px,
+    transparent 28px, transparent 31px,
+    #111 31px,  #111 33px,
+    transparent 33px, transparent 37px,
+    #111 37px,  #111 39px,
+    transparent 39px, transparent 43px,
+    #111 43px,  #111 44px,
+    transparent 44px, transparent 48px
+  );
+}
+
+/* ============================================
+   Scrollbar hide (day/filter overflow scroll)
+   ============================================ */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================
+   iOS header safe area
+   ============================================ */
+.bg-blue-800.rounded-b-3xl {
+  padding-top: max(1.25rem, env(safe-area-inset-top));
+}

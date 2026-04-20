@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#004f46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Portal do Aluno">
+  <meta name="description" content="Portal do Estudante Universitário">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Portal Universitário</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blue: {
+              50:  '#e6faf7',
+              100: '#b3f0e8',
+              200: '#80e5d8',
+              300: '#4ddaca',
+              400: '#26d4be',
+              500: '#00cca8',
+              600: '#00a98d',
+              700: '#008071',
+              800: '#004f46',
+              900: '#003630',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- Install Banner -->
+  <div id="install-banner" class="hidden fixed top-0 left-0 right-0 z-50 bg-blue-700 text-white px-4 py-2 flex items-center gap-3 max-w-md mx-auto shadow-lg">
+    <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-4-6h2l-3 4-3-4h2V9h2v4z"/></svg>
+    <span class="text-sm flex-1">Instale para acesso offline!</span>
+    <button id="install-btn" class="bg-white text-blue-700 text-xs font-bold px-3 py-1 rounded-full flex-shrink-0">Instalar</button>
+    <button id="install-dismiss" class="text-white opacity-70 text-xl leading-none">&times;</button>
+  </div>
+
+  <!-- App wrapper -->
+  <div class="max-w-md mx-auto min-h-screen relative">
+
+    <!-- ===================================================== -->
+    <!-- INÍCIO                                                  -->
+    <!-- ===================================================== -->
+    <section id="sec-inicio" class="section-content pb-24">
+
+      <!-- Hero header -->
+      <div class="bg-blue-800 text-white px-4 pt-safe pb-6 rounded-b-3xl shadow-lg">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <p class="text-blue-200 text-sm">Bem-vindo(a) de volta</p>
+            <h1 id="hero-name" class="text-xl font-bold">Giovanni Alves Abreu</h1>
+            <p id="hero-course" class="text-blue-300 text-xs mt-0.5">Ciência da Computação · 5º Sem</p>
+          </div>
+          <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-blue-400 flex-shrink-0 bg-blue-600 flex items-center justify-center font-bold text-white text-base relative">
+            <span id="hero-initials">GA</span>
+            <img id="hero-avatar" src="icons/avatar.jpg" alt="Foto" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+        </div>
+        <!-- Quick stats -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-white bg-opacity-10 rounded-2xl p-3 text-center">
+            <p class="text-2xl font-black">3</p>
+            <p class="text-blue-200 text-xs leading-tight">Aulas<br>na semana</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-2xl p-3 text-center">
+            <p class="text-2xl font-black">2</p>
+            <p class="text-blue-200 text-xs leading-tight">Trabalhos<br>pendentes</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-2xl p-3 text-center">
+            <p class="text-2xl font-black">5</p>
+            <p class="text-blue-200 text-xs leading-tight">Avisos<br>novos</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximas Aulas -->
+      <div class="px-4 mt-5">
+        <h2 class="section-label">Próximas Aulas</h2>
+        <div class="space-y-3">
+          <div class="card flex items-center gap-4 border-l-4 border-blue-500">
+            <div class="text-center min-w-[52px]">
+              <p class="text-blue-700 font-bold text-sm">08:00</p>
+              <p class="text-gray-400 text-xs">2h</p>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800">Cálculo II</p>
+              <p class="text-xs text-gray-500">Prof. Carlos Mendes · Sala B204</p>
+            </div>
+          </div>
+          <div class="card flex items-center gap-4 border-l-4 border-purple-500">
+            <div class="text-center min-w-[52px]">
+              <p class="text-purple-700 font-bold text-sm">10:00</p>
+              <p class="text-gray-400 text-xs">2h</p>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800">Física Experimental</p>
+              <p class="text-xs text-gray-500">Prof.ª Ana Lima · Lab. 3</p>
+            </div>
+          </div>
+          <div class="card flex items-center gap-4 border-l-4 border-green-500">
+            <div class="text-center min-w-[52px]">
+              <p class="text-green-700 font-bold text-sm">14:00</p>
+              <p class="text-gray-400 text-xs">2h</p>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-800">Programação I</p>
+              <p class="text-xs text-gray-500">Prof. Roberto Souza · Lab. Info 2</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Últimos Avisos -->
+      <div class="px-4 mt-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="section-label mb-0">Últimos Avisos</h2>
+          <button onclick="showSection('avisos')" class="text-blue-600 text-xs font-semibold">Ver todos</button>
+        </div>
+        <div class="card border-l-4 border-yellow-400">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="chip bg-yellow-100 text-yellow-700">Acadêmico</span>
+            <span class="chip bg-red-100 text-red-600">Urgente</span>
+          </div>
+          <p class="font-semibold text-gray-800 text-sm">Rematrícula aberta até 30/04</p>
+          <p class="text-xs text-gray-500 mt-1 leading-relaxed">Acesse o SIGA para realizar sua rematrícula para o próximo semestre.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- CARTEIRINHA                                            -->
+    <!-- ===================================================== -->
+    <section id="sec-carteirinha" class="section-content hidden pb-24 pt-4 px-4">
+
+      <h2 class="text-lg font-bold text-gray-800 mb-4">Carteirinha do Estudante</h2>
+
+      <!-- ID Card -->
+      <div class="student-card relative rounded-3xl overflow-hidden shadow-xl bg-gradient-to-br from-blue-900 via-blue-800 to-blue-600 text-white p-5">
+
+        <!-- Card header -->
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <p class="text-blue-300 text-xs uppercase tracking-widest font-medium">Universidade</p>
+            <p class="font-bold text-lg leading-tight">Anhembi Morumbi</p>
+          </div>
+          <div class="w-16 h-12 bg-white rounded-2xl shadow-lg flex-shrink-0 overflow-hidden flex items-center justify-center p-1.5 relative">
+            <span id="logo-fallback" class="text-blue-800 font-black text-xl">U</span>
+            <img src="icons/logo.png" alt="Logo" class="absolute inset-0 w-full h-full object-contain p-1.5" onerror="this.remove()">
+          </div>
+        </div>
+
+        <!-- Photo + info -->
+        <div class="flex gap-4 mb-5">
+          <div class="w-20 h-24 bg-blue-700 bg-opacity-60 rounded-2xl overflow-hidden border border-blue-500 flex-shrink-0 flex items-center justify-center relative">
+            <svg class="w-10 h-10 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+            </svg>
+            <img id="card-avatar" src="icons/avatar.jpg" alt="Foto" class="absolute inset-0 w-full h-full object-cover object-top" onerror="this.style.display='none'">
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-blue-300 text-xs">Nome</p>
+            <p id="card-name" class="font-bold text-base leading-snug">Giovanni Alves Abreu</p>
+            <div class="mt-2">
+              <p class="text-blue-300 text-xs">Matrícula</p>
+              <p id="card-registration" class="font-mono font-bold tracking-wider">125111360561</p>
+            </div>
+            <div class="mt-2">
+              <p class="text-blue-300 text-xs">Curso</p>
+              <p id="card-course" class="font-medium text-sm leading-tight">Ciência da Computação</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Semester + validity -->
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <div class="bg-white bg-opacity-10 rounded-xl p-2.5">
+            <p class="text-blue-300 text-xs">Período</p>
+            <p id="card-period" class="font-bold text-sm">5º Semestre</p>
+          </div>
+          <div class="bg-white bg-opacity-10 rounded-xl p-2.5">
+            <p class="text-blue-300 text-xs">Válido até</p>
+            <p id="card-validity" class="font-bold text-sm">Dez / 2027</p>
+          </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="bg-white rounded-2xl p-3 flex flex-col items-center gap-2">
+          <div id="student-qrcode"></div>
+          <p id="card-barcode-text" class="text-gray-500 font-mono text-xs tracking-wider">125111360561-5SEM-2027</p>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="mt-4 bg-green-50 border border-green-200 rounded-2xl p-4 flex items-center gap-3">
+        <div class="w-9 h-9 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+          </svg>
+        </div>
+        <div>
+          <p class="font-semibold text-green-800">Matrícula Ativa</p>
+          <p class="text-green-600 text-xs">Situação regularizada · 2026 / 1º Semestre</p>
+        </div>
+      </div>
+
+      <!-- Info row -->
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl shadow-sm p-3 border border-gray-100">
+          <p class="text-xs text-gray-400">Turno</p>
+          <p id="card-turno" class="font-semibold text-gray-800">Matutino</p>
+        </div>
+        <div class="bg-white rounded-2xl shadow-sm p-3 border border-gray-100">
+          <p class="text-xs text-gray-400">Campus</p>
+          <p id="card-campus" class="font-semibold text-gray-800">Paulista</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- NOTAS                                                  -->
+    <!-- ===================================================== -->
+    <section id="sec-notas" class="section-content hidden pb-24 pt-4 px-4">
+
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-gray-800">Minhas Notas</h2>
+        <select class="text-xs bg-gray-100 border-0 rounded-xl px-3 py-1.5 text-gray-600 font-semibold appearance-none cursor-pointer">
+          <option>2026 / 2º Sem</option>
+          <option>2026 / 1º Sem</option>
+          <option>2025 / 2º Sem</option>
+          <option>2025 / 1º Sem</option>
+          <option>2024 / 2º Sem</option>
+          <option>2024 / 1º Sem</option>
+        </select>
+      </div>
+
+      <!-- CRA card -->
+      <div class="bg-blue-800 text-white rounded-2xl p-4 mb-5 flex items-center justify-between">
+        <div>
+          <p class="text-blue-300 text-xs uppercase tracking-wide">Coeficiente de Rendimento</p>
+          <p class="text-4xl font-black leading-none mt-1">7,8</p>
+          <p class="text-blue-300 text-xs mt-1">CRA Acumulado</p>
+        </div>
+        <div class="text-right">
+          <p class="text-blue-300 text-xs mb-1">Situação</p>
+          <span class="bg-green-400 text-green-900 text-xs font-bold px-3 py-1 rounded-full">Regular</span>
+        </div>
+      </div>
+
+      <!-- Grades list -->
+      <div id="grades-list" class="space-y-3"></div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- HORÁRIOS                                               -->
+    <!-- ===================================================== -->
+    <section id="sec-horarios" class="section-content hidden pb-24 pt-4 px-4">
+
+      <h2 class="text-lg font-bold text-gray-800 mb-4">Horários</h2>
+
+      <!-- Day tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide -mx-4 px-4">
+        <button class="day-tab active-day" data-day="seg">Seg</button>
+        <button class="day-tab" data-day="ter">Ter</button>
+        <button class="day-tab" data-day="qua">Qua</button>
+        <button class="day-tab" data-day="qui">Qui</button>
+        <button class="day-tab" data-day="sex">Sex</button>
+        <button class="day-tab" data-day="sab">Sáb</button>
+      </div>
+
+      <div id="schedule-list" class="space-y-3"></div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- AVISOS                                                 -->
+    <!-- ===================================================== -->
+    <section id="sec-avisos" class="section-content hidden pb-24 pt-4 px-4">
+
+      <h2 class="text-lg font-bold text-gray-800 mb-4">Avisos</h2>
+
+      <!-- Filter chips -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-4 scrollbar-hide -mx-4 px-4">
+        <button class="notice-filter active-filter" data-filter="all">Todos</button>
+        <button class="notice-filter" data-filter="academic">Acadêmico</button>
+        <button class="notice-filter" data-filter="financial">Financeiro</button>
+        <button class="notice-filter" data-filter="general">Geral</button>
+      </div>
+
+      <div id="notices-list" class="space-y-3"></div>
+
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- MENU                                                   -->
+    <!-- ===================================================== -->
+    <section id="sec-menu" class="section-content hidden pb-24 pt-4 px-4">
+
+      <h2 class="text-lg font-bold text-gray-800 mb-4">Menu</h2>
+
+      <!-- Profile card -->
+      <div class="bg-blue-800 text-white rounded-2xl p-5 mb-4 flex items-center gap-4">
+        <div class="relative flex-shrink-0">
+          <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-400 bg-blue-600 flex items-center justify-center font-bold text-xl relative">
+            <span id="menu-initials">GA</span>
+            <img id="menu-avatar" src="icons/avatar.jpg" alt="Foto" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'">
+          </div>
+          <button id="change-photo-btn" class="absolute -bottom-1 -right-1 w-7 h-7 bg-blue-500 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+            <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4h-3.17l-1.24-1.35A2 2 0 0 0 14.12 2H9.88C9.3 2 8.74 2.25 8.41 2.65L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 13a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </button>
+        </div>
+        <div class="min-w-0">
+          <p id="menu-profile-name" class="font-bold text-lg truncate">Giovanni Alves Abreu</p>
+          <p id="menu-profile-course" class="text-blue-300 text-sm truncate">Ciência da Computação</p>
+        </div>
+      </div>
+
+      <input type="file" id="photo-input" accept="image/*" class="hidden">
+
+      <!-- Personal info form -->
+      <div class="bg-white rounded-2xl shadow-sm p-4 mb-4">
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">Informações Pessoais</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs text-gray-400 font-medium">Nome completo</label>
+            <input id="form-name" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 font-medium">Matrícula</label>
+            <input id="form-registration" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          </div>
+          <div>
+            <label class="text-xs text-gray-400 font-medium">Curso</label>
+            <input id="form-course" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400 font-medium">Período</label>
+              <input id="form-period" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 font-medium">Válido até</label>
+              <input id="form-validity" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-gray-400 font-medium">Campus</label>
+              <input id="form-campus" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+            <div>
+              <label class="text-xs text-gray-400 font-medium">Turno</label>
+              <input id="form-turno" type="text" class="w-full mt-1 px-3 py-2.5 bg-gray-50 rounded-xl text-sm text-gray-800 border border-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button id="save-profile-btn" class="w-full bg-blue-800 text-white font-bold py-3.5 rounded-2xl text-sm transition-opacity active:opacity-70">
+        Salvar alterações
+      </button>
+
+    </section>
+
+  </div><!-- /app wrapper -->
+
+  <!-- ===================================================== -->
+  <!-- BOTTOM NAVIGATION                                      -->
+  <!-- ===================================================== -->
+  <nav class="bottom-nav" role="navigation" aria-label="Navegação principal">
+    <button class="nav-btn active-nav" data-section="inicio" aria-label="Início">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+      </svg>
+      <span>Início</span>
+    </button>
+    <button class="nav-btn" data-section="carteirinha" aria-label="Carteirinha">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V6h16v12zM6 10h2v2H6zm0 4h8v2H6zm10 0h2v2h-2zm0-4h2v2h-2zm-6 0h2v2h-2z"/>
+      </svg>
+      <span>Carteirinha</span>
+    </button>
+    <button class="nav-btn" data-section="notas" aria-label="Notas">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/>
+      </svg>
+      <span>Notas</span>
+    </button>
+    <button class="nav-btn" data-section="horarios" aria-label="Horários">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
+      </svg>
+      <span>Horários</span>
+    </button>
+    <button class="nav-btn" data-section="avisos" aria-label="Avisos">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 17v-6c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v6H4v2h16v-2h-2zm-2 0H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zm-4 5c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/>
+      </svg>
+      <span>Avisos</span>
+    </button>
+    <button class="nav-btn" data-section="menu" aria-label="Menu">
+      <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
