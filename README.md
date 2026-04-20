@@ -1,5 +1,7 @@
 # Portal Universitário — PWA
 
+**Acesse:** https://exceededits.github.io/uampwa/
+
 Portal do estudante como Progressive Web App (PWA), instalável em Android e iOS diretamente pelo navegador, sem necessidade de loja de aplicativos.
 
 ## Funcionalidades
@@ -39,7 +41,7 @@ UAMPWA/
 
 ## Instalação no celular
 
-O app está hospedado em GitHub Pages e pode ser instalado diretamente:
+O app está hospedado em [GitHub Pages](https://exceededits.github.io/uampwa/) e pode ser instalado diretamente:
 
 **Android (Chrome)**
 1. Acesse a URL do GitHub Pages no Chrome
